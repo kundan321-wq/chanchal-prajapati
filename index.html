@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Happy New Year 2027</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#080808;
+color:white;
+font-family:Georgia,serif;
+overflow-x:hidden;
+}
+
+:root{
+--gold:#ffd700;
+--lightgold:#fff0a0;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px;
+background:rgba(0,0,0,.9);
+border-bottom:1px solid gold;
+z-index:100;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:gold;
+font-size:22px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+font-size:14px;
+}
+
+nav a:hover{
+color:gold;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 15px 50px;
+background:
+radial-gradient(circle,#422900,#100900 55%,#000);
+position:relative;
+}
+
+.hero-content{
+max-width:850px;
+}
+
+.crown{
+font-size:75px;
+filter:drop-shadow(0 0 20px gold);
+animation:float 3s infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-15px);}
+}
+
+.small-title{
+color:gold;
+letter-spacing:7px;
+font-size:15px;
+margin:20px;
+}
+
+.hero h1{
+font-size:clamp(40px,9vw,90px);
+color:gold;
+text-shadow:0 0 15px orange,0 0 40px #ff9d00;
+margin:20px 0;
+}
+
+.year{
+font-size:clamp(70px,15vw,140px);
+font-weight:bold;
+color:white;
+text-shadow:0 0 30px gold;
+}
+
+.hero p{
+font-size:20px;
+line-height:1.8;
+color:#eee;
+}
+
+.gold-btn{
+display:inline-block;
+padding:16px 35px;
+background:linear-gradient(45deg,#a76b00,#ffe58a,#a76b00);
+border:none;
+border-radius:35px;
+color:black;
+font-weight:bold;
+font-size:16px;
+margin:25px 8px;
+cursor:pointer;
+text-decoration:none;
+}
+
+section{
+padding:90px 20px;
+text-align:center;
+}
+
+.section-title{
+font-size:clamp(30px,6vw,48px);
+color:gold;
+margin-bottom:30px;
+text-shadow:0 0 20px orange;
+}
+
+.name-card{
+max-width:850px;
+margin:auto;
+padding:45px 20px;
+border:2px solid gold;
+border-radius:25px;
+background:linear-gradient(145deg,#241700,#050505);
+box-shadow:0 0 35px #a77b00;
+}
+
+.name-card h2{
+font-size:clamp(30px,7vw,60px);
+color:gold;
+margin:20px;
+}
+
+.name-card p{
+font-size:19px;
+line-height:1.9;
+color:#eee;
+}
+
+.countdown{
+background:linear-gradient(#100900,#000);
+}
+
+.timer{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.time-box{
+width:120px;
+padding:22px 10px;
+border:1px solid gold;
+border-radius:15px;
+background:#1c1405;
+box-shadow:0 0 20px #a77b00;
+}
+
+.time-box span{
+display:block;
+font-size:40px;
+color:gold;
+font-weight:bold;
+}
+
+.time-box small{
+color:white;
+letter-spacing:2px;
+}
+
+.wishes{
+background:radial-gradient(circle,#241700,#000 75%);
+}
+
+.wish-card{
+max-width:800px;
+margin:auto;
+padding:35px;
+border:1px solid gold;
+border-radius:20px;
+background:rgba(255,215,0,.06);
+line-height:2;
+font-size:19px;
+}
+
+.wish-card strong{
+color:gold;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.gallery-box{
+width:220px;
+padding:35px 15px;
+border:1px solid gold;
+border-radius:18px;
+background:linear-gradient(145deg,#332000,#090909);
+font-size:45px;
+transition:.4s;
+}
+
+.gallery-box:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px gold;
+}
+
+.gallery-box h3{
+font-size:20px;
+color:gold;
+margin-top:15px;
+}
+
+.share{
+background:#100b00;
+}
+
+footer{
+padding:35px 15px;
+text-align:center;
+background:black;
+border-top:1px solid gold;
+color:gold;
+line-height:2;
+}
+
+#special{
+display:none;
+max-width:800px;
+margin:30px auto;
+padding:30px;
+border:2px solid gold;
+border-radius:20px;
+font-size:20px;
+line-height:2;
+background:#211700;
+}
+
+#fireworks{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:5;
+}
+
+.hero-content{
+position:relative;
+z-index:10;
+}
+
+@media(max-width:600px){
+
+nav{
+padding:12px 8px;
+}
+
+nav a{
+margin:0 4px;
+font-size:11px;
+}
+
+.logo{
+font-size:16px;
+}
+
+.time-box{
+width:75px;
+padding:15px 5px;
+}
+
+.time-box span{
+font-size:28px;
+}
+
+.wish-card{
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<nav>
+
+<div class="logo">👑 ROYAL 2027</div>
+
+<div>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#wishes">Wishes</a>
+<a href="#share">Share</a>
+</div>
+
+</nav>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="crown">👑</div>
+
+<div class="small-title">
+A NEW BEGINNING • A NEW HOPE
+</div>
+
+<h1>HAPPY NEW YEAR</h1>
+
+<div class="year">2027</div>
+
+<p>
+✨ नए साल की नई उमंग,<br>
+हर चेहरे पर हो खुशियों के रंग। ✨
+</p>
+
+<a href="#countdown" class="gold-btn">
+COUNTDOWN START
+</a>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">
+A Royal Celebration
+</h2>
+
+<div class="name-card">
+
+<div style="font-size:55px">👑</div>
+
+<h2>Chanchal Prajapati</h2>
+
+<p>
+मेरी तरफ से आप सभी को नववर्ष 2027
+की हार्दिक शुभकामनाएं एवं बधाई।
+
+ईश्वर करे आने वाला नया साल
+आप सभी के जीवन में सुख, शांति,
+समृद्धि, सफलता और अपार खुशियां लेकर आए।
+
+आपके जीवन का हर दिन नई उम्मीदों,
+नए सपनों और नई उपलब्धियों से भरा रहे।
+
+<strong>Advance Happy New Year 2027! ❤️</strong>
+</p>
+
+</div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="countdown" id="countdown">
+
+<h2 class="section-title">
+⏳ New Year Countdown
+</h2>
+
+<p style="margin-bottom:30px;color:#ddd">
+Welcome 2027
+</p>
+
+<div class="timer">
+
+<div class="time-box">
+<span id="days">00</span>
+<small>DAYS</small>
+</div>
+
+<div class="time-box">
+<span id="hours">00</span>
+<small>HOURS</small>
+</div>
+
+<div class="time-box">
+<span id="minutes">00</span>
+<small>MINUTES</small>
+</div>
+
+<div class="time-box">
+<span id="seconds">00</span>
+<small>SECONDS</small>
+</div>
+
+</div>
+
+<h2 id="timer-message"
+style="color:gold;margin-top:35px">
+✨ Waiting For 2027 ✨
+</h2>
+
+</section>
+
+<!-- WISHES -->
+
+<section class="wishes" id="wishes">
+
+<h2 class="section-title">
+💌 Special New Year Wishes
+</h2>
+
+<div class="wish-card">
+
+<h2 style="color:gold;margin-bottom:20px">
+Dear All Friends & Family ❤️
+</h2>
+
+<p>
+नया साल आपके जीवन में नई रोशनी लेकर आए।
+
+आपकी हर सुबह खुशियों से भरी हो,
+हर शाम सुकून लेकर आए।
+
+आपके सभी सपने पूरे हों,
+आपको जीवन में नई ऊंचाइयां मिलें।
+
+आपके परिवार में हमेशा प्रेम,
+खुशहाली और एकता बनी रहे।
+
+पुराने साल की सभी परेशानियां पीछे छूट जाएं
+और नया साल आपके लिए सफलता का नया अध्याय बने।
+
+<br><br>
+
+<strong>
+आप सभी को नववर्ष 2027 की
+अग्रिम हार्दिक शुभकामनाएं एवं बधाई!
+</strong>
+
+<br><br>
+
+🎉 HAPPY NEW YEAR 2027 🎉
+
+<br>
+
+👑 Chanchal Prajapati 👑
+
+</p>
+
+</div>
+
+<button class="gold-btn" onclick="openSpecial()">
+🎁 Open Special Message
+</button>
+
+<div id="special">
+
+🎊 नववर्ष 2027 की ढेर सारी शुभकामनाएं! 🎊
+
+आप सभी के जीवन में खुशियों की बहार आए।
+
+आपके सपने हकीकत बनें और आपकी मेहनत
+आपको सफलता की नई ऊंचाइयों तक पहुंचाए।
+
+❤️ हमेशा खुश रहें और मुस्कुराते रहें। ❤️
+
+<br><br>
+
+From: Chanchal Prajapati 👑
+
+</div>
+
+</section>
+
+<!-- CELEBRATION -->
+
+<section>
+
+<h2 class="section-title">
+✨ New Year Celebration
+</h2>
+
+<div class="gallery">
+
+<div class="gallery-box">
+🎆
+<h3>Fireworks</h3>
+</div>
+
+<div class="gallery-box">
+🎁
+<h3>New Gifts</h3>
+</div>
+
+<div class="gallery-box">
+🌟
+<h3>New Dreams</h3>
+</div>
+
+<div class="gallery-box">
+❤️
+<h3>New Happiness</h3>
+</div>
+
+<div class="gallery-box">
+👑
+<h3>Royal Wishes</h3>
+</div>
+
+<div class="gallery-box">
+🎉
+<h3>Celebration</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- SHARE -->
+
+<section class="share" id="share">
+
+<h2 class="section-title">
+📲 Share Happiness
+</h2>
+
+<p style="font-size:19px;line-height:2">
+खुशियां बांटने से बढ़ती हैं।<br>
+इस खूबसूरत शुभकामना को अपने दोस्तों
+और परिवार के साथ शेयर करें।
+</p>
+
+<button class="gold-btn" onclick="shareWhatsApp()">
+📲 SHARE ON WHATSAPP
+</button>
+
+<button class="gold-btn" onclick="copyWish()">
+📋 COPY WISHES
+</button>
+
+</section>
+
+<footer>
+
+<div style="font-size:40px">👑</div>
+
+<h2>ROYAL HAPPY NEW YEAR 2027</h2>
+
+<p>
+Designed With ❤️
+</p>
+
+<p>
+Specially Created By
+</p>
+
+<h2 style="margin:10px;color:#fff">
+Chanchal Prajapati
+</h2>
+
+<p>© 2027 All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+// COUNTDOWN
+
+const targetDate =
+new Date("January 1, 2027 00:00:00").getTime();
+
+function updateCountdown(){
+
+let now = new Date().getTime();
+
+let distance = targetDate - now;
+
+if(distance <= 0){
+
+document.getElementById("days").innerHTML="00";
+document.getElementById("hours").innerHTML="00";
+document.getElementById("minutes").innerHTML="00";
+document.getElementById("seconds").innerHTML="00";
+
+document.getElementById("timer-message").innerHTML=
+"🎉 HAPPY NEW YEAR 2027 🎉";
+
+return;
+
+}
+
+let days=Math.floor(distance/(1000*60*60*24));
+
+let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+
+let seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=days;
+document.getElementById("hours").innerHTML=hours;
+document.getElementById("minutes").innerHTML=minutes;
+document.getElementById("seconds").innerHTML=seconds;
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+
+// SPECIAL MESSAGE
+
+function openSpecial(){
+
+let box=document.getElementById("special");
+
+box.style.display=
+box.style.display==="block"?"none":"block";
+
+}
+
+
+// WHATSAPP SHARE
+
+function shareWhatsApp(){
+
+let message=
+"👑 Advance Happy New Year 2027! 🎉\n\n"+
+"आप सभी को नववर्ष 2027 की हार्दिक शुभकामनाएं एवं बधाई। ❤️\n\n"+
+"आपका जीवन खुशियों और सफलता से भरा रहे।\n\n"+
+"From: Chanchal Prajapati";
+
+let url="https://wa.me/?text="+
+encodeURIComponent(message);
+
+window.open(url,"_blank");
+
+}
+
+
+// COPY WISHES
+
+function copyWish(){
+
+let text=
+"आप सभी को नववर्ष 2027 की अग्रिम हार्दिक शुभकामनाएं एवं बधाई। "+
+"आपका जीवन सुख, शांति और समृद्धि से भरा रहे। "+
+"From Chanchal Prajapati.";
+
+navigator.clipboard.writeText(text)
+.then(()=>{
+alert("Wishes Copied Successfully!");
+})
+.catch(()=>{
+alert("Please use WhatsApp Share button.");
+});
+
+}
+
+
+// FIREWORKS
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resizeCanvas(){
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+let particles=[];
+
+function firework(){
+
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height*.65;
+
+for(let i=0;i<65;i++){
+
+let angle=Math.random()*Math.PI*2;
+let speed=Math.random()*5+1;
+
+particles.push({
+
+x:x,
+y:y,
+
+vx:Math.cos(angle)*speed,
+vy:Math.sin(angle)*speed,
+
+life:90,
+color:`hsl(${Math.random()*360},100%,60%)`
+
+});
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let i=particles.length-1;i>=0;i--){
+
+let p=particles[i];
+
+p.x+=p.vx;
+p.y+=p.vy;
+
+p.vy+=0.025;
+
+p.life--;
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+
+ctx.fillStyle=p.color;
+
+ctx.fill();
+
+if(p.life<=0){
+
+particles.splice(i,1);
+
+}
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+setInterval(firework,1400);
+
+animate();
+
+</script>
+
+</body>
+</html>
